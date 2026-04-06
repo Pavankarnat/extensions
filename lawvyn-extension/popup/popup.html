@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lawvyn</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      background: white;
+      color: #111827;
+    }
+    .popup-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: white;
+    }
+    .popup-header-text h2 {
+      font-size: 16px; font-weight: 700;
+    }
+    .popup-header-text p { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+    .popup-body { padding: 12px; }
+
+    .popup-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f9fafb;
+      margin-bottom: 8px;
+      cursor: pointer;
+      border: 1px solid #e5e7eb;
+      transition: all 0.15s;
+    }
+    .popup-row:hover { background: #f0f0ff; border-color: #4F46E5; }
+    .popup-row-label {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500; color: #374151;
+    }
+
+    /* Toggle */
+    .toggle-switch {
+      position: relative; display: inline-block; width: 40px; height: 22px;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #d1d5db; border-radius: 11px; transition: background 0.2s;
+    }
+    .slider::before {
+      content: ''; position: absolute;
+      width: 16px; height: 16px; left: 3px; bottom: 3px;
+      background: white; border-radius: 50%; transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    input:checked + .slider { background: #4F46E5; }
+    input:checked + .slider::before { transform: translateX(18px); }
+
+    .open-sidebar-btn {
+      width: 100%;
+      padding: 10px;
+      background: #4F46E5; color: white;
+      border: none; border-radius: 8px;
+      font-size: 13.5px; font-weight: 600;
+      cursor: pointer; margin-top: 4px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background 0.15s;
+    }
+    .open-sidebar-btn:hover { background: #4338ca; }
+
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; flex-shrink: 0;
+    }
+    .status-dot.off { background: #d1d5db; }
+
+    .popup-footer {
+      padding: 10px 12px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+    .popup-footer a { color: #4F46E5; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="popup-header">
+    <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="6" fill="rgba(255,255,255,0.2)"/>
+      <text x="14" y="20" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16" fill="white">L</text>
+    </svg>
+    <div class="popup-header-text">
+      <h2>Lawvyn</h2>
+      <p>AI Legal Assistant</p>
+    </div>
+  </div>
+
+  <div class="popup-body">
+    <div class="popup-row" id="row-enable">
+      <div class="popup-row-label">
+        <div class="status-dot" id="status-dot"></div>
+        Extension Active
+      </div>
+      <label class="toggle-switch" onclick="event.stopPropagation()">
+        <input type="checkbox" id="main-toggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="popup-row" id="row-exclude">
+      <div class="popup-row-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+        </svg>
+        Exclude this site
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </div>
+
+    <button class="open-sidebar-btn" id="open-sidebar">
+      <svg width="16" height="16" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4L26.5 20L40 22L26.5 24L24 40L21.5 24L8 22L21.5 20L24 4Z" fill="white"/>
+      </svg>
+      Open Lawvyn Assistant
+    </button>
+  </div>
+
+  <div class="popup-footer">
+    <a href="#" id="settings-link">Settings</a> · 
+    <a href="https://lawvyn.com" target="_blank">lawvyn.com</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

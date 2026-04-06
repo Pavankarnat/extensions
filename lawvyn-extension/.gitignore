@@ -1,0 +1,25 @@
+# Node.js
+node_modules/
+.next/
+dist/
+build/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+uploads/
+venv/
+.venv/
+env/
+.env/
+
+# Extension
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

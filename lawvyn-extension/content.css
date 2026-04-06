@@ -1,0 +1,153 @@
+/* Lawvyn Extension - Content Styles */
+
+#lawvyn-root {
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Floating Action Button Container */
+#lawvyn-fab-container {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  pointer-events: auto;
+}
+
+/* Main FAB pill (sparkle + settings) */
+#lawvyn-fab-pill {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0;
+  gap: 0;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 8px;
+  pointer-events: auto;
+}
+
+#lawvyn-fab-pill:hover {
+  box-shadow: -4px 4px 20px rgba(79,70,229,0.2);
+}
+
+.lawvyn-fab-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.lawvyn-fab-btn:hover {
+  background: #f3f4f6;
+}
+
+.lawvyn-fab-divider {
+  width: 24px;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 2px 0;
+}
+
+.lawvyn-fab-exclude-tooltip {
+  position: absolute;
+  right: 56px;
+  background: rgba(0,0,0,0.75);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#lawvyn-fab-container:hover .lawvyn-fab-exclude-tooltip {
+  opacity: 1;
+}
+
+/* Lawvyn Logo Button */
+#lawvyn-logo-btn {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  background: #4F46E5;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(79,70,229,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+#lawvyn-logo-btn svg {
+  display: block;
+}
+
+#lawvyn-logo-btn:hover {
+  box-shadow: 0 0 20px rgba(79,70,229,0.5);
+  transform: scale(1.05);
+}
+
+/* Sidebar iframe */
+#lawvyn-sidebar-frame {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 380px;
+  height: 100vh;
+  z-index: 2147483646;
+  border: none;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(100%);
+}
+
+#lawvyn-sidebar-frame.lawvyn-sidebar-open {
+  transform: translateX(0);
+}
+
+/* Lawvyn FAB Menu Styles */
+#lawvyn-fab-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 0px;
+}
+
+#lawvyn-fab-container:hover #lawvyn-fab-menu {
+  opacity: 1;
+  max-height: 400px;
+  transform: translateY(0);
+  pointer-events: auto;
+  margin-bottom: 12px;
+}
+
+.lawvyn-logo-row {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
